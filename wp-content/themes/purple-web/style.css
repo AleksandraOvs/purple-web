@@ -1245,7 +1245,6 @@ section.section-hero:after {
 	color: #fff;
 	line-height: 100%;
 	font-size: clamp(30px, 5vw, 80px);
-	font-weight: 700;
 	/* letter-spacing: 1.4px; */
 	text-transform: uppercase;
 	margin: 0;
@@ -1254,7 +1253,6 @@ section.section-hero:after {
 }
 
 .hero_custom__headline__text {
-	font-weight: 700;
 	display: block;
 	--animation-translation-x: 10%;
 	--animation-duration: 750ms;
