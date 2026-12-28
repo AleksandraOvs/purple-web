@@ -1,0 +1,25 @@
+/* ========================================
+   Purple Web — Falling Snow
+======================================== */
+
+#pw-snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    pointer-events: none;
+    z-index: 9998;
+
+    overflow: hidden;
+}
+
+/* Отключаем анимацию при системном
+   предпочтении уменьшенного движения */
+@media (prefers-reduced-motion: reduce) {
+    #pw-snow-canvas {
+        display: none !important;
+    }
+}

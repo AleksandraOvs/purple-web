@@ -7,11 +7,13 @@ $hero_link_text = carbon_get_post_meta(get_the_ID(), 'services_hero_link_text');
 
 <div class="service-page-hero">
     <div class="fixed-container">
+        <div class="breadcrumbs__list">
+            <?php echo site_breadcrumbs(); ?>
+        </div>
         <div class="section-hero__inner">
+
             <div class="section-hero__inner__content">
-                <div class="breadcrumbs__list">
-                    <?php echo site_breadcrumbs(); ?>
-                </div>
+
                 <h1 class="title"><?php the_title() ?></h1>
                 <?php
                 if (!empty($hero_head)) {

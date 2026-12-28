@@ -105,6 +105,10 @@ function purple_web_setup()
 }
 add_action('after_setup_theme', 'purple_web_setup');
 
+// Falling Snow Effect
+require_once get_stylesheet_directory() . '/inc/snow-effect.php';
+
+
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
  *

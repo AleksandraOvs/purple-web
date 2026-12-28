@@ -188,7 +188,7 @@ const swiperOurTrainers = new Swiper('.our-trainers-slider', {
 });
 
 const stackSlider = new Swiper('.stack-slider', {
-    slidesPerView: 5,
+    slidesPerView: 2.5,
     spaceBetween: 10,
 
     loop: true,
