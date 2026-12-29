@@ -1061,7 +1061,6 @@ section {
 .section-heading {
 	display: flex;
 	flex-direction: column;
-	gap: .5em;
 	margin-bottom: 30px;
 	width: 60%;
 }
