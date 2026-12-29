@@ -632,8 +632,8 @@ section.page-content {
     color: var(--theme-color-accent);
     line-height: 1;
     position: absolute;
-    top: 5px;
-    left: 5px;
+    top: .5em;
+    left: .2em;
     opacity: .3;
 }
 
