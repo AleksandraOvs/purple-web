@@ -3325,10 +3325,10 @@ section.widget_block {
 }
 
 button.menu-toggle .bar {
-	background: var(--theme-color-black);
+	background: var(--white);
 	border-radius: 3px;
 	width: 35px;
-	height: 3px;
+	height: 1px;
 }
 
 button.menu-toggle div:not(:first-child) {
@@ -3351,7 +3351,7 @@ button.menu-toggle._open .bar {
 }
 
 button.menu-toggle._open .bar:nth-child(1) {
-	transform: translate(0, 7px) rotate(135deg);
+	transform: translate(0, 3px) rotate(135deg);
 }
 
 button.menu-toggle._open .bar:nth-child(2) {
