@@ -947,8 +947,34 @@ textarea:focus {
 	filter: drop-shadow(2px 2px 5px rgba(21, 21, 21, .15));
 }
 
+.site-header.header-scroll .site-branding .site-description {
+	display: none;
+}
+
 .site-header .fixed-container .site-branding a.header__inner__logo {
 	transition: all .7s linear;
+}
+
+.site-branding {
+	display: flex;
+	width: 400px;
+	gap: .5em;
+	align-items: center;
+}
+
+.site-branding__text {
+	width: calc(100% - 60px - .5em);
+}
+
+.site-branding__text .site-title {
+	color: var(--white);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.site-branding__text .site-description {
+	color: var(--white);
+	font-size: 10px;
 }
 
 .site-header.header-scroll .fixed-container .site-branding a.header__inner__logo {
@@ -4095,6 +4121,10 @@ section.widget {
 }
 
 @media (max-width: 576px) {
+
+	.site-branding {
+		width: 250px;
+	}
 
 	.section-hero .fixed-container {
 		height: 100%;

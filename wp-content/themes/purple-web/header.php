@@ -46,7 +46,7 @@
 	</noscript>
 	<!-- /Yandex.Metrika counter -->
 
-	
+
 	<?php wp_head(); ?>
 </head>
 
@@ -59,22 +59,24 @@
 		<header id="masthead" class="site-header">
 			<div class="fixed-container flex">
 				<div class="site-branding">
-					<a href="<?php echo site_url() ?>" class="header__inner__logo">
+					<a href="<?php echo esc_url(site_url('/')); ?>" class="header__inner__logo">
 						<?php
 						$header_logo = get_theme_mod('header_logo');
 						$img = wp_get_attachment_image_src($header_logo, 'full');
-						if ($img) : echo '<img src="' . $img[0] . '" alt="Purple Web">';
+
+						if ($img) :
+							echo '<img src="' . esc_url($img[0]) . '" alt="Purple Web">';
 						endif;
 						?>
 					</a>
-					<?php
-					if (is_front_page() && is_home()) :
-					?>
-						<h1 class="site-title"><?php bloginfo('description'); ?></h1>
-					<?php
-					endif;
-					?>
-				</div><!-- .site-branding -->
+
+					<?php if (is_front_page()) : ?>
+						<div class="site-branding__text">
+							<h1 class="site-title"><?php bloginfo('name'); ?></h1>
+							<p class="site-description"><?php bloginfo('description'); ?></p>
+						</div>
+					<?php endif; ?>
+				</div>
 
 				<nav id="site-navigation" class="main-navigation">
 					<?php
