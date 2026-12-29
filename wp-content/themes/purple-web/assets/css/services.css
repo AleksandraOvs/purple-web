@@ -251,6 +251,11 @@ section.page-content {
         padding-inline: 0;
     }
 
+    .service-page-hero .fixed-container .breadcrumbs__list {
+        padding-left: var(--container-padding);
+        padding-right: var(--container-padding);
+    }
+
     .service-page-hero .fixed-container .section-hero__inner .hero-slider {
         width: 100%;
     }
