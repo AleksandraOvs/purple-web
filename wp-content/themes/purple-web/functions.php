@@ -210,6 +210,8 @@ function gut_styles()
  */
 require get_template_directory() . '/inc/custom-header.php';
 
+require 'inc/autoload.php';
+
 /**
  * Custom template tags for this theme.
  */

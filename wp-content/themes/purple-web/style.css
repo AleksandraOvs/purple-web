@@ -2699,7 +2699,8 @@ main.site-main .fixed-container._portfolio-page {
 	padding: 30px;
 }
 
-.posts-grid article.portfolio {
+.posts-grid article.portfolio,
+.posts-grid article.type-portfolio {
 	border-radius: 5px;
 	position: relative;
 	overflow: hidden;
@@ -2711,7 +2712,8 @@ main.site-main .fixed-container._portfolio-page {
 	grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
 }
 
-.posts-grid article.portfolio a {
+.posts-grid article.portfolio a,
+.posts-grid article.type-portfolio a {
 	width: 50%;
 	height: auto;
 	aspect-ratio: 4/3;
@@ -2743,7 +2745,8 @@ main.site-main .fixed-container._portfolio-page {
 	transform: scale(1.07);
 }
 
-.posts-grid article.portfolio .article-portfolio__content {
+.posts-grid article.portfolio .article-portfolio__content,
+.posts-grid article.type-portfolio .article-portfolio__content {
 	color: #fff;
 	width: calc(50% - 1em);
 	display: flex;
@@ -2762,7 +2765,8 @@ main.site-main .fixed-container._portfolio-page {
 	overflow: hidden;
 }
 
-.posts-grid article.portfolio .article-portfolio__content h2 {
+.posts-grid article.portfolio .article-portfolio__content h2,
+.posts-grid article.type-portfolio .article-portfolio__content h2 {
 	margin: 0;
 	font-weight: 600;
 	font-size: 16px;
@@ -3617,6 +3621,48 @@ section.widget {
 	display: inline-block;
 }
 
+.loader {
+	display: none;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	padding: 30px 0;
+}
+
+.loader span {
+	width: 10px;
+	height: 10px;
+	background-color: #614881;
+	border-radius: 50%;
+	animation: loader-bounce 0.6s infinite alternate;
+}
+
+.loader span:nth-child(2) {
+	animation-delay: 0.2s;
+}
+
+.loader span:nth-child(3) {
+	animation-delay: 0.4s;
+}
+
+@keyframes loader-bounce {
+	from {
+		transform: translateY(0);
+		opacity: 0.5;
+	}
+
+	to {
+		transform: translateY(-10px);
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loader span {
+		animation: none;
+	}
+}
+
 /* Captions
 --------------------------------------------- */
 .wp-caption {
@@ -4028,15 +4074,18 @@ section.widget {
 		padding-top: 35%;
 	}
 
-	.posts-grid article {
+	.posts-grid article,
+	.posts-grid article.type-portfolio {
 		flex-direction: column;
 	}
 
-	.posts-grid article.portfolio a {
+	.posts-grid article.portfolio a,
+	.posts-grid article.type-portfolio a {
 		width: 100%;
 	}
 
-	.posts-grid article.portfolio .article-portfolio__content {
+	.posts-grid article.portfolio .article-portfolio__content,
+	.posts-grid article.type-portfolio .article-portfolio__content {
 		color: #fff;
 		width: 100%;
 		display: flex;
