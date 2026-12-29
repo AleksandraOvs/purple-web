@@ -32,37 +32,52 @@ $query = new WP_Query($args);
 // echo '<pre>';
 // var_dump($associated_posts);
 // echo '</pre>';
-
-echo '<div class="fluid-container _portfolio-page">';
-echo '<div class="posts-grid">';
-
-if ($query->have_posts()) :
-    while ($query->have_posts()) : $query->the_post();
 ?>
-        <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-            <a class="post-thumbnail" href="<?php the_permalink(); ?>">
-                <?php if (has_post_thumbnail()) {
-                    purple_web_post_thumbnail();
-                } else { ?>
-                    <img src="<?php echo get_stylesheet_directory_uri() . '/images/svg/placeholder.svg'; ?>" alt="post image" />
-                <?php } ?>
-            </a>
-            <div class="article-portfolio__content">
-                <?php the_title('<h2 class="entry-title">', '</h2>'); ?>
+<section class="section-works">
+    <?php
+    echo '<div class="fixed-container">';
+
+    if ($query->have_posts()) :
+    ?>
+        <div class="swiper worksPosts-slider">
+            <div class="swiper-wrapper">
+                <?php
+                $i = 0;
+                while ($query->have_posts()) : $query->the_post();
+                    $i++;
+                ?>
+                    <article class="swiper-slide worksPosts-slider__slide" data-scroll-animation="<?php echo ($i % 2 !== 0) ? 'fade-up' : 'fade-down'; ?>">
+                        <a class="post-thumbnail" href="<?php the_permalink(); ?>">
+                            <?php if (has_post_thumbnail()) {
+                                purple_web_post_thumbnail();
+                            } else { ?>
+                                <img src="<?php echo get_stylesheet_directory_uri() . '/images/svg/placeholder.svg'; ?>" alt="post image" />
+                            <?php } ?>
+                        </a>
+
+                        <div class="article-portfolio__content">
+                            <?php the_title('<h3 class="entry-title">', '</h3>'); ?>
+                        </div>
+
+
+                    </article>
+                <?php
+                endwhile;
+                ?>
             </div>
-        </article>
-<?php
-    endwhile;
-    nums_pagination();
-    wp_reset_postdata();
-else :
-    echo 'Портфолио не найдено.';
-endif;
+        </div>
+    <?php
+        nums_pagination();
+        wp_reset_postdata();
+    else :
+        echo 'Портфолио не найдено.';
+    endif;
 
-echo '</div>';
+    echo '</div>';
 
-if ($blockButton_link = carbon_get_theme_option('crb_works_button_link')) {
-    echo '<a class="btn portfolio-list__btn" href="' . esc_url($blockButton_link) . '">' . esc_html(carbon_get_theme_option('crb_works_button')) . '</a>';
-}
+    if ($blockButton_link = carbon_get_theme_option('crb_works_button_link')) {
+        echo '<a class="btn portfolio-list__btn" href="' . esc_url($blockButton_link) . '">' . esc_html(carbon_get_theme_option('crb_works_button')) . '</a>';
+    }
 
-echo '</div>';
+    ?>
+</section>

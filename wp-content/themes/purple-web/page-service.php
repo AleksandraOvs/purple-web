@@ -75,12 +75,15 @@ get_header() ?>
                                     }
                                     ?>
                                 </a>
-
                                 <div class="article-portfolio__content">
                                     <h3 class="portfolio-title"><a href="<?php the_permalink() ?>"><?php the_title() ?></a></h3>
                                     <?php //get_template_part('template-parts/tags') 
                                     ?>
                                 </div>
+
+
+
+
                             </article>
                         <?php
                         endwhile;

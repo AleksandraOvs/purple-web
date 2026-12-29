@@ -12,7 +12,7 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 
-	
+
 	<?php if (has_post_thumbnail()) { ?>
 		<?php purple_web_post_thumbnail(); ?>
 	<?php } else {
@@ -29,6 +29,7 @@
 			the_title('<h2 class="entry-title">', '</h2>');
 		endif;
 		?>
+		<?php the_excerpt() ?>
 	</div>
 
 </article><!-- #post-<?php the_ID(); ?> -->
