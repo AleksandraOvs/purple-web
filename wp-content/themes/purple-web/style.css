@@ -2423,8 +2423,8 @@ article .btn-link.cta {
 }
 
 main.site-main {
+	background: var(--theme-color-background);
 	padding-top: 120px;
-	background: var(--light-grey);
 	padding-bottom: 100px;
 }
 
